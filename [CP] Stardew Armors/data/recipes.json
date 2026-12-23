@@ -10,7 +10,8 @@
                 "{{ModId}}_IridiumArmor": "(O)337 5 (O){{ModId}}_GoldArmor 1/Home/(O){{ModId}}_IridiumArmor/false/Combat 8/",
                 "{{ModId}}_RadioactiveArmor": "(O)910 3 (O){{ModId}}_IridiumArmor 1/Home/(O){{ModId}}_RadioactiveArmor/false/null/",
                 "{{ModId}}_DragonscaleArmor": "(O)852 5 (O)848 50 (O){{ModId}}_IridiumArmor 1/Home/(O){{ModId}}_DragonscaleArmor/false/null/",
-                "{{ModId}}_PrismaticArmor": "(O)74 3 (O)337 5 (O){{ModId}}_DragonscaleArmor 1/Home/(O){{ModId}}_PrismaticArmor/false/null/"
+                "{{ModId}}_PrismaticArmor": "(O)74 3 (O)337 5 (O){{ModId}}_DragonscaleArmor 1/Home/(O){{ModId}}_PrismaticArmor/false/null/",
+                "{{ModId}}_ArmorersAnvil": "(O)337 10 (O)852 5/Home/{{ModId}}_ArmorersAnvil/true/null/"
             }
         }
     ]

@@ -3,7 +3,7 @@
     "Changes": [
         {
             "Action": "Include",
-            "FromFile": "data/items.json, data/recipes.json, data/shops.json, data/unlocks.json"
+            "FromFile": "data/items.json, data/recipes.json, data/shops.json, data/unlocks.json, data/machines.json"
         }
     ]
 }

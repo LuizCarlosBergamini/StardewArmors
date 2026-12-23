@@ -163,6 +163,30 @@
             }
         },
         {
+            "Action": "Load",
+            "Target": "Mods/{{ModId}}/ArmorersAnvil",
+            "FromFile": "assets/ArmorersAnvil.png"
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/BigCraftables",
+            "Entries": {
+                "{{ModId}}_ArmorersAnvil": {
+                    "Name": "{{ModId}}_ArmorersAnvil",
+                    "DisplayName": "{{i18n:anvil.name}}",
+                    "Description": "{{i18n:anvil.description}}",
+                    "Price": 3125,
+                    "Fragility": 0,
+                    "CanBePlacedOutdoors": true,
+                    "CanBePlacedIndoors": true,
+                    "IsLamp": false,
+                    "Texture": "Mods/{{ModId}}/ArmorersAnvil",
+                    "SpriteIndex": 0,
+                    "ContextTags": [ "stardewarmors_anvil" ]
+                }
+            }
+        },
+        {
             "Action": "EditData",
             "Target": "spacechase0.SpaceCore/ObjectExtensionData",
             "Entries": {
