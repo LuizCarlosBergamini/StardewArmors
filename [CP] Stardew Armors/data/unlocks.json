@@ -12,6 +12,15 @@
                         "MarkCraftingRecipeKnown Current {{ModId}}_PrismaticArmor",
                         "AddMail Current {{ModId}}_PrismaticArmorUnlocked Now"
                     ]
+                },
+                "{{ModId}}_UnlockArmorersAnvil": {
+                    "Id": "{{ModId}}_UnlockArmorersAnvil",
+                    "Trigger": "DayStarted",
+                    "Condition": "PLAYER_HAS_MAIL Current galaxySword",
+                    "Actions": [
+                        "MarkCraftingRecipeKnown Current {{ModId}}_ArmorersAnvil",
+                        "AddMail Current {{ModId}}_ArmorersAnvilUnlocked Now"
+                    ]
                 }
             }
         },
@@ -19,7 +28,8 @@
             "Action": "EditData",
             "Target": "Data/Mail",
             "Entries": {
-                "{{ModId}}_PrismaticArmorUnlocked": "{{i18n:mail.prismatic-armor}}"
+                "{{ModId}}_PrismaticArmorUnlocked": "{{i18n:mail.prismatic-armor}}",
+                "{{ModId}}_ArmorersAnvilUnlocked": "{{i18n:mail.armorers-anvil}}"
             }
         }
     ]

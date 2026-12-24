@@ -1,0 +1,46 @@
+{
+    "Changes": [
+        {
+            "Action": "EditData",
+            "Target": "Data/Machines",
+            "Entries": {
+                "(BC){{ModId}}_ArmorersAnvil": {
+                    "OutputRules": [
+                        {
+                            "Id": "{{ModId}}_InfinityArmor",
+                            "Triggers": [
+                                {
+                                    "Id": "{{ModId}}_PrismaticArmorPlaced",
+                                    "Trigger": "ItemPlacedInMachine",
+                                    "RequiredItemId": "(O){{ModId}}_PrismaticArmor",
+                                    "RequiredCount": 1
+                                }
+                            ],
+                            "OutputItem": [
+                                {
+                                    "Id": "{{ModId}}_InfinityArmor",
+                                    "ItemId": "(O){{ModId}}_InfinityArmor"
+                                }
+                            ],
+                            "MinutesUntilReady": 10
+                        }
+                    ],
+                    "AdditionalConsumedItems": [
+                        {
+                            "ItemId": "(O)896",
+                            "RequiredCount": 3,
+                            "InvalidCountMessage": "{{i18n:anvil.requirements}}"
+                        },
+                        {
+                            "ItemId": "(O)848",
+                            "RequiredCount": 60,
+                            "InvalidCountMessage": "{{i18n:anvil.requirements}}"
+                        }
+                    ],
+                    "InvalidItemMessage": "{{i18n:anvil.requirements}}",
+                    "AllowFairyDust": false
+                }
+            }
+        }
+    ]
+}

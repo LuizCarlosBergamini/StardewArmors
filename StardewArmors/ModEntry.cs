@@ -44,6 +44,8 @@ namespace StardewArmors
 
             this.buffManager = new ArmorBuffManager(spaceCore, slotId, $"{this.ModManifest.UniqueID}_ArmorSet", this.Monitor, this.Helper.Translation);
             EquipmentMenuCursorFix cursorFix = new(this.Monitor);
+            AnvilRefundTracker anvilRefunds = new($"{this.ModManifest.UniqueID}/AnvilRefund", this.Monitor);
+            AnvilInputChecker anvilChecker = new(this.Helper.Input, this.Helper.Translation, anvilRefunds);
 
             IModEvents events = this.Helper.Events;
             events.GameLoop.SaveLoaded += (_, _) => this.buffManager.OnSaveLoaded();
@@ -51,6 +53,11 @@ namespace StardewArmors
             events.GameLoop.UpdateTicked += (_, args) => this.buffManager.OnUpdateTicked(args);
             events.GameLoop.UpdateTicked += (_, _) => cursorFix.OnUpdateTicked();
             events.GameLoop.ReturnedToTitle += (_, _) => this.buffManager.OnReturnedToTitle();
+            events.Input.ButtonPressed += (_, args) => anvilChecker.OnButtonPressed(args);
+            events.GameLoop.UpdateTicked += (_, _) => anvilRefunds.OnUpdateTicked();
+            events.GameLoop.TimeChanged += (_, _) => anvilRefunds.OnTimeChanged();
+            events.GameLoop.DayStarted += (_, _) => anvilRefunds.OnDayStarted();
+            events.World.ObjectListChanged += (_, args) => anvilRefunds.OnObjectListChanged(args);
         }
     }
 }

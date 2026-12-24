@@ -23,5 +23,11 @@
     "armor.infinity.name": "Infinity Armor",
     "armor.infinity.description": "The stars themselves are woven through it. Nothing else comes close.",
 
-    "mail.prismatic-armor": "@,^Word travels fast: you've claimed the Galaxy Sword.^Prismatic shards can do more than make a blade. Combine three of them with five iridium bars and your dragonscale armor, and you'll have something worthy of it.^   -Clint[#]Prismatic Armor"
+    "mail.prismatic-armor": "@,^Word travels fast: you've claimed the Galaxy Sword.^Prismatic shards can do more than make a blade. Combine three of them with five iridium bars and your dragonscale armor, and you'll have something worthy of it.^   -Clint[#]Prismatic Armor",
+
+    "anvil.name": "Armorer's Anvil",
+    "anvil.description": "A heavy anvil for the final armor upgrade. Place Prismatic Armor on it while carrying 3 Galaxy Souls and 60 Cinder Shards.",
+    "anvil.requirements": "The anvil needs Prismatic Armor, plus 3 Galaxy Souls and 60 Cinder Shards in your inventory.",
+
+    "mail.armorers-anvil": "@,^That sword of yours got me thinking. Armor can be pushed just as far, but not on my anvil.^I've written down how to build one that can take it: ten iridium bars and five dragon teeth. Bring it Prismatic Armor, three Galaxy Souls and sixty cinder shards, and see what happens.^   -Clint[#]Armorer's Anvil"
 }
