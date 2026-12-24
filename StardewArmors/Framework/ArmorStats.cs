@@ -24,15 +24,15 @@ namespace StardewArmors.Framework
         /// <summary>Every supported stat, in display order. Adding a stat means adding a row here and in <c>CLAUDE.md</c>.</summary>
         private static readonly StatDefinition[] Definitions =
         {
-            new("Defense", "stat.defense", false, (effects, value) => effects.Defense.Value += value),
-            new("Immunity", "stat.immunity", false, (effects, value) => effects.Immunity.Value += value),
-            new("Attack", "stat.attack", false, (effects, value) => effects.Attack.Value += value),
-            new("CritChance", "stat.crit-chance", true, (effects, value) => effects.CriticalChanceMultiplier.Value += value),
-            new("CritPower", "stat.crit-power", true, (effects, value) => effects.CriticalPowerMultiplier.Value += value),
-            new("Luck", "stat.luck", false, (effects, value) => effects.LuckLevel.Value += value),
-            new("Speed", "stat.speed", false, (effects, value) => effects.Speed.Value += value),
-            new("Magnetism", "stat.magnetism", false, (effects, value) => effects.MagneticRadius.Value += value),
-            new("MaxStamina", "stat.max-stamina", false, (effects, value) => effects.MaxStamina.Value += value)
+            new("Defense", "stat.defense", false, (effects, value) => effects.Defense.Value += value, effects => effects.Defense.Value),
+            new("Immunity", "stat.immunity", false, (effects, value) => effects.Immunity.Value += value, effects => effects.Immunity.Value),
+            new("Attack", "stat.attack", false, (effects, value) => effects.Attack.Value += value, effects => effects.Attack.Value),
+            new("CritChance", "stat.crit-chance", true, (effects, value) => effects.CriticalChanceMultiplier.Value += value, effects => effects.CriticalChanceMultiplier.Value),
+            new("CritPower", "stat.crit-power", true, (effects, value) => effects.CriticalPowerMultiplier.Value += value, effects => effects.CriticalPowerMultiplier.Value),
+            new("Luck", "stat.luck", false, (effects, value) => effects.LuckLevel.Value += value, effects => effects.LuckLevel.Value),
+            new("Speed", "stat.speed", false, (effects, value) => effects.Speed.Value += value, effects => effects.Speed.Value),
+            new("Magnetism", "stat.magnetism", false, (effects, value) => effects.MagneticRadius.Value += value, effects => effects.MagneticRadius.Value),
+            new("MaxStamina", "stat.max-stamina", false, (effects, value) => effects.MaxStamina.Value += value, effects => effects.MaxStamina.Value)
         };
 
         /// <summary>The parsed values, keyed by stat definition.</summary>
@@ -120,6 +120,20 @@ namespace StardewArmors.Framework
             return effects;
         }
 
+        /// <summary>Compare these stats with a buff's effects, one entry per stat that either side has, in display order.</summary>
+        /// <param name="stats">The armor's parsed stats, or <c>null</c> for no armor.</param>
+        /// <param name="buff">The applied buff's effects, or <c>null</c> if no buff is applied.</param>
+        public static IEnumerable<StatComparison> Compare(ArmorStats? stats, BuffEffects? buff)
+        {
+            foreach (StatDefinition definition in Definitions)
+            {
+                float armorValue = stats?.values.GetValueOrDefault(definition) ?? 0;
+                float buffValue = buff is null ? 0 : definition.Read(buff);
+                if (armorValue != 0 || buffValue != 0)
+                    yield return new StatComparison(definition.Key, armorValue, buffValue);
+            }
+        }
+
         /// <summary>Get one translated line per stat, like "+3 Defense", in display order.</summary>
         public IEnumerable<string> GetDescriptionLines(ITranslationHelper translation)
         {
@@ -142,6 +156,15 @@ namespace StardewArmors.Framework
         /// <param name="TranslationKey">The i18n key of the tooltip line.</param>
         /// <param name="IsPercent">Whether the value is a fraction shown as a percentage.</param>
         /// <param name="Apply">Add the value to buff effects.</param>
-        private sealed record StatDefinition(string Key, string TranslationKey, bool IsPercent, Action<BuffEffects, float> Apply);
+        /// <param name="Read">Read the value back from buff effects.</param>
+        private sealed record StatDefinition(string Key, string TranslationKey, bool IsPercent, Action<BuffEffects, float> Apply, Func<BuffEffects, float> Read);
+    }
+
+    /// <summary>One stat's value on the armor and on the applied buff.</summary>
+    /// <param name="Key">The stat key after <see cref="ArmorStats.FieldPrefix"/>, like <c>Defense</c>.</param>
+    internal sealed record StatComparison(string Key, float ArmorValue, float BuffValue)
+    {
+        /// <summary>Whether the buff gives exactly what the armor should.</summary>
+        public bool Matches => Math.Abs(this.ArmorValue - this.BuffValue) < 0.0001f;
     }
 }

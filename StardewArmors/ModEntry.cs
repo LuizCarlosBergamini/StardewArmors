@@ -42,7 +42,8 @@ namespace StardewArmors
                 slotBackground
             );
 
-            this.buffManager = new ArmorBuffManager(spaceCore, slotId, $"{this.ModManifest.UniqueID}_ArmorSet", this.Monitor, this.Helper.Translation);
+            string buffId = $"{this.ModManifest.UniqueID}_ArmorSet";
+            this.buffManager = new ArmorBuffManager(spaceCore, slotId, buffId, this.Monitor, this.Helper.Translation);
             EquipmentMenuCursorFix cursorFix = new(this.Monitor);
             AnvilRefundTracker anvilRefunds = new($"{this.ModManifest.UniqueID}/AnvilRefund", this.Monitor);
             AnvilInputChecker anvilChecker = new(this.Helper.Input, this.Helper.Translation, anvilRefunds);
@@ -58,6 +59,9 @@ namespace StardewArmors
             events.GameLoop.TimeChanged += (_, _) => anvilRefunds.OnTimeChanged();
             events.GameLoop.DayStarted += (_, _) => anvilRefunds.OnDayStarted();
             events.World.ObjectListChanged += (_, args) => anvilRefunds.OnObjectListChanged(args);
+
+            ArmorStatusCommand statusCommand = new(spaceCore, slotId, buffId, this.Monitor, this.Helper.Translation);
+            this.Helper.ConsoleCommands.Add(ArmorStatusCommand.Name, this.Helper.Translation.Get("command.status.description"), statusCommand.Execute);
         }
     }
 }
